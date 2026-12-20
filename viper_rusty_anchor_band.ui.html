@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rusty Anchor Band — Settings</title>
+<style>
+  :root {
+    --bg: transparent;
+    --panel: rgba(255, 255, 255, 0.045);
+    --border: rgba(255, 255, 255, 0.10);
+    --text: #f4f6fb;
+    --muted: #9aa3b8;
+    --accent: #f59e0b;
+    --accent-soft: rgba(245, 158, 11, 0.16);
+    --ok: #22c55e;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .wrap { padding: 14px 16px 20px; max-width: 720px; }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .title { font-size: 16px; font-weight: 700; letter-spacing: 0.01em; }
+  .subtitle { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .badge {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(245, 158, 11, 0.32);
+    border-radius: 999px;
+    padding: 3px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .card h3 {
+    margin: 0 0 10px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 8px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .row:first-of-type { border-top: none; padding-top: 2px; }
+  .row-label { font-weight: 600; }
+  .row-desc { color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  input[type="range"] {
+    width: 150px;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  input[type="number"], select {
+    background: rgba(15, 18, 28, 0.85);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 12.5px;
+    min-width: 82px;
+  }
+  .inline { display: flex; align-items: center; gap: 8px; }
+  .val { min-width: 36px; text-align: right; color: var(--accent); font-weight: 600; }
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .status { font-size: 12px; color: var(--muted); }
+  .status.ok { color: var(--ok); }
+  button {
+    background: var(--accent);
+    color: #14110b;
+    border: none;
+    border-radius: 7px;
+    padding: 7px 14px;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+  }
+  button.secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div>
+      <div class="title">Rusty Anchor Band (24/7 Free Roam)</div>
+      <div class="subtitle">The Rusty Anchor · Key Lento · Auto-yields during Day Release (bil_fun)</div>
+    </div>
+    <span class="badge">v0.1.0</span>
+  </div>
+
+  <div class="card">
+    <h3>Band &amp; Stage</h3>
+    <div class="row">
+      <div>
+        <div class="row-label">Enable 24/7 Band in Free Roam</div>
+        <div class="row-desc">Spawns the band when you approach The Rusty Anchor; yields automatically during bil_fun &amp; cutscenes.</div>
+      </div>
+      <input id="enabled" type="checkbox" checked />
+    </div>
+    <div class="row">
+      <div>
+        <div class="row-label">Band Size</div>
+        <div class="row-desc">Number of rock musicians on stage (1–4).</div>
+      </div>
+      <select id="band_size">
+        <option value="1">1 — Solo Frontman</option>
+        <option value="2">2 — Guitar Duo</option>
+        <option value="3" selected>3 — Full Trio (Lead, Rhythm, Drums)</option>
+        <option value="4">4 — 4-Piece Rock Band</option>
+      </select>
+    </div>
+    <div class="row">
+      <div>
+        <div class="row-label">Stage Props &amp; Instruments</div>
+        <div class="row-desc">Best-effort attach electric guitars &amp; place missing stage gear (mic stand, drum kit, amp, speaker).</div>
+      </div>
+      <input id="spawn_props" type="checkbox" checked />
+    </div>
+    <div class="row">
+      <div>
+        <div class="row-label">Proximity Radii (Spawn / Despawn)</div>
+        <div class="row-desc">Meters around The Rusty Anchor (hysteresis keeps despawning clean).</div>
+      </div>
+      <div class="inline">
+        <input id="spawn_radius" type="number" min="15" max="120" value="45" />
+        <span style="color: var(--muted)">/</span>
+        <input id="despawn_radius" type="number" min="25" max="160" value="65" />
+        <span style="color: var(--muted)">m</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Stage Audio Emitter</h3>
+    <div class="row">
+      <div>
+        <div class="row-label">Stage Radio Emitter</div>
+        <div class="row-desc">Play live music from the Rusty Anchor stage speaker/amp while the band is active.</div>
+      </div>
+      <input id="emitter_enabled" type="checkbox" checked />
+    </div>
+    <div class="row">
+      <div>
+        <div class="row-label">Stage Music Volume</div>
+        <div class="row-desc">Emitter loudness on the Rusty Anchor stage (0%–100%).</div>
+      </div>
+      <div class="inline">
+        <input id="emitter_volume" type="range" min="0" max="100" step="5" value="75" />
+        <span id="emitter_volume_val" class="val">75%</span>
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <div class="row-label">Radio Station Index</div>
+        <div class="row-desc">Index into unlocked GTA VI radio stations (0 = first station; also cyclable live in-game).</div>
+      </div>
+      <input id="station_index" type="number" min="0" max="64" value="0" />
+    </div>
+    <div class="row">
+      <div>
+        <div class="row-label">In-Game Notifications</div>
+        <div class="row-desc">Show brief toast confirmations when toggling or snapping the stage.</div>
+      </div>
+      <input id="notifications" type="checkbox" checked />
+    </div>
+  </div>
+
+  <div class="footer">
+    <span id="status" class="status">Ready</span>
+    <div class="inline">
+      <button id="resetBtn" class="secondary" type="button">Reset Defaults</button>
+      <button id="saveBtn" type="button">Save Settings</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DEFAULTS = {
+    enabled: true,
+    band_size: 3,
+    emitter_enabled: true,
+    emitter_volume: 75,
+    station_index: 0,
+    spawn_props: true,
+    spawn_radius: 45,
+    despawn_radius: 65,
+    custom_stage: false,
+    stage_x: -2246.22,
+    stage_y: -5274.10,
+    stage_z: 4.10,
+    stage_heading: 0.0,
+    notifications: true
+  };
+
+  let cachedDoc = { mod: { ...DEFAULTS } };
+  const $ = (id) => document.getElementById(id);
+
+  function render(mod) {
+    const m = { ...DEFAULTS, ...(mod || {}) };
+    $("enabled").checked = !!m.enabled;
+    $("band_size").value = String(Math.max(1, Math.min(4, Number(m.band_size) || 3)));
+    $("spawn_props").checked = !!m.spawn_props;
+    $("spawn_radius").value = String(Math.max(15, Math.min(120, Number(m.spawn_radius) || 45)));
+    $("despawn_radius").value = String(Math.max(25, Math.min(160, Number(m.despawn_radius) || 65)));
+    $("emitter_enabled").checked = !!m.emitter_enabled;
+    const vol = Math.max(0, Math.min(100, Number(m.emitter_volume ?? 75)));
+    $("emitter_volume").value = String(vol);
+    $("emitter_volume_val").textContent = vol + "%";
+    $("station_index").value = String(Math.max(0, Number(m.station_index) || 0));
+    $("notifications").checked = !!m.notifications;
+  }
+
+  function collect() {
+    const spawnR = Math.max(15, Math.min(120, Number($("spawn_radius").value) || 45));
+    const despawnR = Math.max(spawnR + 10, Math.min(160, Number($("despawn_radius").value) || 65));
+    return {
+      ...(cachedDoc.mod || DEFAULTS),
+      enabled: $("enabled").checked,
+      band_size: Math.max(1, Math.min(4, Number($("band_size").value) || 3)),
+      spawn_props: $("spawn_props").checked,
+      spawn_radius: spawnR,
+      despawn_radius: despawnR,
+      emitter_enabled: $("emitter_enabled").checked,
+      emitter_volume: Math.max(0, Math.min(100, Number($("emitter_volume").value) || 75)),
+      station_index: Math.max(0, Number($("station_index").value) || 0),
+      notifications: $("notifications").checked
+    };
+  }
+
+  function setStatus(msg, ok) {
+    const el = $("status");
+    el.textContent = msg;
+    el.className = ok ? "status ok" : "status";
+  }
+
+  $("emitter_volume").addEventListener("input", () => {
+    $("emitter_volume_val").textContent = $("emitter_volume").value + "%";
+  });
+
+  $("saveBtn").addEventListener("click", async () => {
+    const next = { ...cachedDoc, mod: collect() };
+    cachedDoc = next;
+    if (window.viperMod && window.viperMod.saveParsed) {
+      await window.viperMod.saveParsed(next);
+      setStatus("Saved to mods/viper_rusty_anchor_band.toml", true);
+    } else {
+      setStatus("Preview mode (open inside VIper Launcher to save)", false);
+    }
+  });
+
+  $("resetBtn").addEventListener("click", async () => {
+    cachedDoc = { ...cachedDoc, mod: { ...DEFAULTS } };
+    render(cachedDoc.mod);
+    if (window.viperMod && window.viperMod.saveParsed) {
+      await window.viperMod.saveParsed(cachedDoc);
+      setStatus("Defaults restored and saved", true);
+    }
+  });
+
+  async function init() {
+    if (window.viperMod && window.viperMod.getParsed) {
+      const parsed = await window.viperMod.getParsed();
+      cachedDoc = parsed || { mod: { ...DEFAULTS } };
+      render(cachedDoc.mod);
+      if (window.viperMod.onConfig) {
+        window.viperMod.onConfig((updated) => {
+          if (updated && updated.mod) {
+            cachedDoc = updated;
+            render(updated.mod);
+          }
+        });
+      }
+    } else {
+      render(DEFAULTS);
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>

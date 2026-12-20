@@ -1,0 +1,35 @@
+# Default configuration for Rusty Anchor Band (viper_rusty_anchor_band)
+# Place as mods/viper_rusty_anchor_band.toml or edit via the VIper Launcher Installed Mods tab.
+
+[mod]
+# Keep the Rusty Anchor band playing in free roam
+enabled = true
+
+# Number of musicians on stage (1..=4; default 3: Lead Vocalist/Guitar, Rhythm Guitar, Drummer)
+band_size = 3
+
+# Enable the stage radio audio emitter when the band is playing
+emitter_enabled = true
+
+# Stage radio emitter volume percentage (0..=100)
+emitter_volume = 75
+
+# Index into the game's unlocked radio station list (0 = first unlocked station)
+station_index = 0
+
+# Best-effort spawn & attach verified instrument/stage props when loaded in memory
+spawn_props = true
+
+# Proximity radii (meters) around The Rusty Anchor with hysteresis
+spawn_radius = 45
+despawn_radius = 65
+
+# Optional user-pinned stage spot (set automatically by "Snap Stage to My Position" in Mod Menu)
+custom_stage = false
+stage_x = -2246.22
+stage_y = -5274.10
+stage_z = 4.10
+stage_heading = 0.0
+
+# Show subtle on-screen notifications on status changes
+notifications = true

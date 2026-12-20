@@ -1,0 +1,29 @@
+[package]
+name = "viper-rusty-anchor-band"
+description = "Keeps the Rusty Anchor live rock band playing 24/7 in free roam at The Rusty Anchor in Key Lento, with automatic bil_fun (Day Release) mission & cutscene yield, dynamic MLO stage detection, verified GTA VI musician models & instrument props, stage radio emitter + volume controls, Teleport to The Rusty Anchor, Mod Menu, and custom Launcher UI."
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+authors = ["VIper Community"]
+publish = false
+
+[workspace]
+
+[lib]
+name = "viper_rusty_anchor_band"
+crate-type = ["cdylib"]
+
+[dependencies]
+viper = { path = "../../crates/viper" }
+viper-rt = { path = "../../crates/viper-rt" }
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+opt-level = "s"
+lto = true
+codegen-units = 1
+debug = false
+strip = true

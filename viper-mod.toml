@@ -1,0 +1,8 @@
+# VIper Mod Marketplace metadata. Version comes from Cargo.toml.
+id = "rusty-anchor-band"
+dll = "viper_rusty_anchor_band.dll"
+name = "Rusty Anchor Band (24/7 Free Roam)"
+description = "Brings the mission-only Rusty Anchor rock band from Day Release (bil_fun) into 24/7 free roam at The Rusty Anchor in Key Lento. Auto-detects the KY27B_BAR_1_GFA_BESPOKE interior and live stage equipment, spawns verified Key Lento rock musicians & stage instruments, drives a stage radio emitter with station & volume controls, yields cleanly during the bil_fun mission or cutscenes, cleans up when you leave, and includes Teleport to The Rusty Anchor, Snap Stage to My Position, Mod Menu, and custom Launcher UI."
+license = "GPL-3.0-or-later"
+abi = 2
+ui = "viper_rusty_anchor_band.ui.html"
